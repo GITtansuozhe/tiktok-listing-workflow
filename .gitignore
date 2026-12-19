@@ -1,0 +1,17 @@
+# 仅发布技能、文档和离线测试
+*
+!/.gitignore
+!/README.md
+!/skills/
+!/skills/tiktok-listing-workflow/
+!/skills/tiktok-listing-workflow/SKILL.md
+!/skills/tiktok-listing-workflow/agents/
+!/skills/tiktok-listing-workflow/agents/openai.yaml
+!/skills/tiktok-listing-workflow/references/
+!/skills/tiktok-listing-workflow/references/fields.md
+!/skills/tiktok-listing-workflow/references/checks.md
+!/skills/tiktok-listing-workflow/scripts/
+!/skills/tiktok-listing-workflow/scripts/check_export.py
+!/skills/tiktok-listing-workflow/scripts/split_videos.py
+!/tests/
+!/tests/test_workflow.py

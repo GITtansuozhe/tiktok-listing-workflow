@@ -1,0 +1,4 @@
+interface:
+  display_name: "自动化上传表格"
+  short_description: "按选品表采集 TikTok 商品，核验店小秘导出文件并填写未保存的商品卡片"
+  default_prompt: "使用 $tiktok-listing-workflow 核对我指定的选品表和店铺，采集商品并认领到待发布，下载核验后填写商品卡片，保留预览，不保存、不发布。"
