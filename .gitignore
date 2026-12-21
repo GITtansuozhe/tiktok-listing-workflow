@@ -7,6 +7,9 @@
 !/skills/tiktok-listing-workflow/SKILL.md
 !/skills/tiktok-listing-workflow/agents/
 !/skills/tiktok-listing-workflow/agents/openai.yaml
+!/skills/tiktok-listing-workflow/agents/tt-listing-scope.md
+!/skills/tiktok-listing-workflow/agents/tt-listing-sku.md
+!/skills/tiktok-listing-workflow/agents/tt-listing-media.md
 !/skills/tiktok-listing-workflow/references/
 !/skills/tiktok-listing-workflow/references/fields.md
 !/skills/tiktok-listing-workflow/references/checks.md

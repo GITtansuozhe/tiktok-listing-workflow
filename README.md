@@ -1,23 +1,56 @@
-# 自动化上传表格 · TikTok 商品采集与卡片预览
+# 自动化上传表格 · TikTok 商品采集与多 Agent 协作
 
 从选品表选中一款或一批商品，按 TikTok 商品链接采集到店小秘，认领到目标店铺的待发布列表，下载并核对 Excel，最后填好商品整理插件的预览卡片。由你检查后决定下一步。
 
 **默认停在未保存预览。** 不改选品表，不保存卡片、不提交队列、不发布商品、不开启广告。采集、认领和移入待发布会在店小秘产生数据。只想先看看时，请用「只读核对」。
 
+## 自动分工
+
+直接说「核对今天的第 2 款，第一款不要动」。主 Agent 按任务选择助手，能独立核对的部分并行处理。只有主 Agent 操作浏览器、表单和文件。子 Agent 只接收必要的代号和字段，向主 Agent 返回核对结果。
+
+| 助手 | 负责检查 | 示例 |
+| --- | --- | --- |
+| [选品范围](skills/tiktok-listing-workflow/agents/tt-listing-scope.md) | 商品序号、去重、进度和旧草稿 | 同一款的两个规格只计一款，已在待发布就跳过采集 |
+| [规格和定价](skills/tiktok-listing-workflow/agents/tt-listing-sku.md) | SKU 归属、件数、售价、货款和运费 | 两款商品的 SKU 互换，即使总数相同也停止导入 |
+| [视频素材](skills/tiktok-listing-workflow/agents/tt-listing-media.md) | 分组、顺序、遗漏和重复 | 只核验下载文件时跳过，填写预览时再调用 |
+
 ## 安装
 
-1. 下载本仓库 ZIP 并解压。只需安装 [skills/tiktok-listing-workflow](skills/tiktok-listing-workflow) 这个目录，保留其中的子目录。
-2. Codex 用户可把它复制到 `~/.codex/skills/`（自定义目录用 `$CODEX_HOME/skills/`）。确认文件路径为 `skills/tiktok-listing-workflow/SKILL.md`，重启客户端并在新会话中输入 `$tiktok-listing-workflow`。
-3. 其他支持 Agent Skills 的助手可按其说明导入同一目录。能否控制登录过的浏览器、访问扩展、读取下载文件和操作文件选择器，取决于宿主工具。仅导入 Skill 不会自动获得这些权限。
+下载仓库 ZIP 并解压，找到 [skills/tiktok-listing-workflow](skills/tiktok-listing-workflow)。升级时先备份自行修改过的文件，保留其他技能和助手。
+
+### Antigravity
+
+1. 将整个 `tiktok-listing-workflow` 目录复制到 `~/.gemini/config/skills/`，确保里面直接包含 `SKILL.md`。
+2. 再将该目录中 `agents/` 下的 `tt-listing-scope.md`、`tt-listing-sku.md`、`tt-listing-media.md` 三个文件直接复制到 `~/.gemini/config/agents/`，缺少目录时创建。升级时同步更新这三个文件。无需复制 `openai.yaml` 到该位置。
+3. 如仅想在当前项目启用，将上面两个目标目录分别换成项目根目录下的 `.agents/skills/` 和 `.agents/agents/`。选择一种安装范围即可。参见官方[技能目录](https://antigravity.google/docs/skills/)和[子 Agent 配置](https://antigravity.google/docs/subagents/)。
+4. 在新会话中尝试下面的离线演练。若技能未自动加载，可输入 `/tiktok-listing-workflow`。如果没有启动助手，请检查第 2 步的目录、客户端支持情况及委派权限。
+
+### Codex 和其他客户端
+
+Codex 用户可将整个技能目录复制到 `~/.codex/skills/`（自定义目录用 `$CODEX_HOME/skills/`），重启客户端后通过 `$tiktok-listing-workflow` 调用。其他支持 Agent Skills 的客户端请按其说明导入同一目录。自动委派取决于客户端功能与授权。不能委派时，主 Agent 会说明情况并按相同规则逐项核对。
+
+## 离线演练
+
+安装后可以直接发送下面的请求，无需登录店铺。
+
+```text
+仅用以下虚构材料，离线核对同一天的第 2 款该怎么填预览。
+第 1、2 行是甲的两种规格，第 3 行是乙。乙已在本店待发布。
+乙的确定售价为空，预估售价是 28 美元，有 7 条已确认且互不重复的视频。
+甲的未保存卡片仍在，能否安全追加未知。请报告分工、分组和停止位置。
+不要访问网页、读取业务文件或执行任何业务操作。
+```
+
+预期只核对乙，跳过重复采集，售价留空。普通素材用第 1–4 条，灵活素材用第 5–7 条。在确认能保留甲的草稿前，停在选择文件之前。核实是否真的并行执行时，可在客户端查看子任务记录。
 
 ## 第一次使用
 
-需要可操作的浏览器、本人有权限查看的选品表、已登录的店小秘及采集扩展。填写预览还需要支持导入店小秘 Excel 且能安全预览的商品卡片插件，例如飞书多维表格中的商品整理插件。无需把密码、验证码或登录凭据发给助手。
+需要可操作的浏览器、本人有权限查看的选品表、已登录的店小秘及采集扩展。填写预览还需要支持导入店小秘 Excel 且能安全预览的商品卡片插件，例如飞书多维表格中的商品整理插件。安装技能不会自动获得浏览器或文件权限。无需把密码、验证码或登录凭据发给助手。
 
 将下方方括号替换成你的信息，只在自己的会话中提供。若页面已经打开，可以用标签页名称代替网址。
 
 ```text
-使用 $tiktok-listing-workflow，只读核对 [选品表和工作表] 今天的第 3 款。
+请只使用我已经打开的外部 Chrome，只读核对 [选品表和工作表] 今天的第 3 款。
 时区为 [本地时区]，目标店铺为 [店铺]，整理插件在 [目标页面]。
 请列出商品、规格、售价、货款、运费及素材分组。不要采集或写入。
 ```
